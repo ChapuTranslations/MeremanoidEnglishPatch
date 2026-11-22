@@ -35,5 +35,8 @@ No IA, LLM, MTL or other such nonsense was used in the production of this patch.
 *   Shentok - Translation
 
 ## Changelog:
+### v1.0.1
+*   Minor script fixes for certain terms/phrases and typos. Thanks to frostitution for pointing these out!
+
 ###	v1.0:
 *	Initial commit. The game is fully translated and playable with the code as it stands. No *known* bugs at the moment.

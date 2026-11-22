@@ -18,6 +18,11 @@ def check_game_image():
             f'Could not find original game image {const.ORIG_BIN.name} in {const.ORIG_BIN.parent}'
         ) from None
 
+    if not const.ORIG_CUE.exists():
+        raise FileNotFoundError(
+            f'Could not find original game cuesheet {const.ORIG_CUE.name} in {const.ORIG_CUE.parent}'
+        ) from None
+
     if md5_digest != const.ORIG_BIN_MD5:
         raise WrongGameImageError('Game image does not have the expected MD5 hash, check README.md')
 
@@ -65,8 +70,14 @@ def compile_main():
     )
 
 
+def _copy_update_cue():
+    cue_data = const.ORIG_CUE.read_text()
+    const.PATCHED_CUE.write_text(cue_data.replace('Japan', const.PATCH_VERSION))
+
+
 def insert_files():
     shutil.copy(const.ORIG_BIN, const.PATCHED_BIN)
+    _copy_update_cue()
     for filepath in const.GAME_FILES:
         subprocess.run(
             [

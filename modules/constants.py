@@ -2,7 +2,9 @@ import pathlib
 import re
 
 
-PATCH_VERSION = 1.0
+PATCH_VERSION_NUM = '1.0.1'
+PATCH_LANGUAGE = 'English'
+PATCH_VERSION = f'{PATCH_LANGUAGE} v{PATCH_VERSION_NUM}'
 ORIG_BIN_MD5 = '8f0b4d6ab425c634887cb35c05f39267'
 RAM_OFFSET = 0x8000f800
 
@@ -10,49 +12,51 @@ RAM_OFFSET = 0x8000f800
 PROJECT_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # ASSETS
-ASSETS_DIR = PROJECT_ROOT / "assets"
-FONT_DIR = ASSETS_DIR / "font"
-FONT = FONT_DIR / "6x11px_1bpp_font.bin"
+ASSETS_DIR = PROJECT_ROOT / 'assets'
+FONT_DIR = ASSETS_DIR / 'font'
+FONT = FONT_DIR / '6x11px_1bpp_font.bin'
 
-TRANSLATIONS_DIR = ASSETS_DIR / "translation"
-ENEMY_NAMES = TRANSLATIONS_DIR / "translated_enemies.csv"
-EXE_MESSAGES = TRANSLATIONS_DIR / "translated_exe_messages.csv"
-EXE_ITEMS = TRANSLATIONS_DIR / "translated_exe_items.csv"
-DATA_ITEMS = TRANSLATIONS_DIR / "translated_data_items.csv"
-DIALOGUES = TRANSLATIONS_DIR / "translated_data_dialogues.csv"
+TRANSLATIONS_DIR = ASSETS_DIR / 'translation'
+ENEMY_NAMES = TRANSLATIONS_DIR / 'translated_enemies.csv'
+EXE_MESSAGES = TRANSLATIONS_DIR / 'translated_exe_messages.csv'
+EXE_ITEMS = TRANSLATIONS_DIR / 'translated_exe_items.csv'
+DATA_ITEMS = TRANSLATIONS_DIR / 'translated_data_items.csv'
+DIALOGUES = TRANSLATIONS_DIR / 'translated_data_dialogues.csv'
 
 IMAGES_DIR = ASSETS_DIR / "images"
 
-FMV_DIR = ASSETS_DIR / "fmv"
-INTRO_FMV_DIFF = FMV_DIR / "intro_fmv_diff.xdelta3"
-ENDING_FMV_DIFF = FMV_DIR / "ending_fmv_diff.xdelta3"
+FMV_DIR = ASSETS_DIR / 'fmv'
+INTRO_FMV_DIFF = FMV_DIR / 'intro_fmv_diff.xdelta3'
+ENDING_FMV_DIFF = FMV_DIR / 'ending_fmv_diff.xdelta3'
 FMV_DIFFS = [INTRO_FMV_DIFF, ENDING_FMV_DIFF]
 
-BIN_DIR = PROJECT_ROOT / "bin"
-ORIG_BIN = BIN_DIR / "Meremanoid (Japan).bin"
-PATCHED_BIN = BIN_DIR / f"Meremanoid (English v{PATCH_VERSION}).bin"
-GAME_IDX = BIN_DIR / "meremanoid.idx"
-DATA_FILE = BIN_DIR / "DATA.E2K"
-MAIN_EXE = BIN_DIR / "SLPS_016.64"
-INTRO_FMV = BIN_DIR / "MAR_B_J.STR"
-ENDING_FMV = BIN_DIR / "MAR_E_J.STR"
+BIN_DIR = PROJECT_ROOT / 'bin'
+ORIG_BIN = BIN_DIR / 'Meremanoid (Japan).bin'
+ORIG_CUE = BIN_DIR / 'Meremanoid (Japan).cue'
+PATCHED_BIN = BIN_DIR / f'Meremanoid ({PATCH_VERSION}).bin'
+PATCHED_CUE = BIN_DIR / f'Meremanoid ({PATCH_VERSION}).cue'
+GAME_IDX = BIN_DIR / 'meremanoid.idx'
+DATA_FILE = BIN_DIR / 'DATA.E2K'
+MAIN_EXE = BIN_DIR / 'SLPS_016.64'
+INTRO_FMV = BIN_DIR / 'MAR_B_J.STR'
+ENDING_FMV = BIN_DIR / 'MAR_E_J.STR'
 FMVS = [INTRO_FMV, ENDING_FMV]
-PATCHED_INTRO_FMV = BIN_DIR / "patched_MAR_B_J.STR"
-PATCHED_ENDING_FMV = BIN_DIR / "patched_MAR_E_J.STR"
+PATCHED_INTRO_FMV = BIN_DIR / 'patched_MAR_B_J.STR'
+PATCHED_ENDING_FMV = BIN_DIR / 'patched_MAR_E_J.STR'
 PATCHED_FMVS = [PATCHED_INTRO_FMV, PATCHED_ENDING_FMV]
-SRC_DATA_FILE = BIN_DIR / "src_DATA.E2K"
-SRC_MAIN_EXE = BIN_DIR / "src_SLPS_016.64"
+SRC_DATA_FILE = BIN_DIR / 'src_DATA.E2K'
+SRC_MAIN_EXE = BIN_DIR / 'src_SLPS_016.64'
 GAME_FILES_IDX = ['1', '2', '5505', '5508']
 GAME_FILES = [MAIN_EXE, DATA_FILE]
 SRC_GAME_FILES = [SRC_DATA_FILE, SRC_MAIN_EXE]
 
-SRC_DIR = PROJECT_ROOT / "src"
-MAIN_ASM = SRC_DIR / "main.asm"
-ENEMIES_ASM = SRC_DIR / "SLPS_016.64_enemies.asm"
-MESSAGES_ASM = SRC_DIR / "SLPS_016.64_messages.asm"
-EXE_ITEMS_ASM = SRC_DIR / "SLPS_016.64_items.asm"
-DATA_ITEMS_ASM = SRC_DIR / "DATA.E2K_items.asm"
-DIALOGUES_ASM = SRC_DIR / "DATA.E2K_dialogues.asm"
+SRC_DIR = PROJECT_ROOT / 'src'
+MAIN_ASM = SRC_DIR / 'main.asm'
+ENEMIES_ASM = SRC_DIR / 'SLPS_016.64_enemies.asm'
+MESSAGES_ASM = SRC_DIR / 'SLPS_016.64_messages.asm'
+EXE_ITEMS_ASM = SRC_DIR / 'SLPS_016.64_items.asm'
+DATA_ITEMS_ASM = SRC_DIR / 'DATA.E2K_items.asm'
+DIALOGUES_ASM = SRC_DIR / 'DATA.E2K_dialogues.asm'
 GENERATED_ASM = [ENEMIES_ASM, MESSAGES_ASM, EXE_ITEMS_ASM, DATA_ITEMS_ASM, DIALOGUES_ASM]
 
 # TRANSLATED SCRIPT REINSERTION
@@ -190,7 +194,7 @@ ENDING_FMV_POS = 0x95b1100
 FMV_POS = [INTRO_FMV_POS, ENDING_FMV_POS]
 
 # TOOLS
-TOOLS_DIR = PROJECT_ROOT / "tools"
-ARMIPS = TOOLS_DIR / "armips"
-JPSXDEC = TOOLS_DIR / "jpsxdec.jar"
-PSXINJECT = TOOLS_DIR / "psxinject.exe"
+TOOLS_DIR = PROJECT_ROOT / 'tools'
+ARMIPS = TOOLS_DIR / 'armips'
+JPSXDEC = TOOLS_DIR / 'jpsxdec.jar'
+PSXINJECT = TOOLS_DIR / 'psxinject.exe'
